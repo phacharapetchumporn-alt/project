@@ -1,0 +1,698 @@
+/* --- 1. CSS: จัดกึ่งกลางและ Layout (พื้นหลังสีขาว) --- */
+
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+body {
+    font-family: sans-serif;
+    background-color: #FFFFFF; 
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-header {
+    background: linear-gradient(to right, #000000, #000000); 
+    color: white;
+    padding: 20px 0;
+    /* ❌ ลบ text-align: center; ออก หรือปล่อยไว้หากต้องการให้ข้อความภายใน element ที่ไม่ได้เป็น flex item อยู่ตรงกลาง */
+    margin-bottom: 20px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+    /* การปรับเปลี่ยน Flexbox เพื่อจัดองค์ประกอบให้อยู่กึ่งกลาง */
+    display: flex;
+    justify-content: center; /* 👈 เปลี่ยนจาก space-between เป็น center */
+    align-items: center; 
+    
+}
+
+.menu a {
+    color: #ffffff; /* เปลี่ยนสีข้อความเป็นสีขาว */
+    text-decoration: none; /* ลบขีดเส้นใต้ออก */
+    padding: 5px 10px; /* เพิ่มพื้นที่คลิก */
+    display: block; /* ทำให้ลิงก์เติมเต็มพื้นที่ของ li */
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* เพิ่มสไตล์เมื่อนำเมาส์ไปวาง (Hover effect) */
+.menu a:hover {
+    color: #cccccc; /* สีเทาอ่อนเมื่อ Hover */
+    border-bottom: 2px solid #ffffff; /* เพิ่มเส้นใต้สีขาวเมื่อ Hover */
+}
+.btn-login {
+    position: relative; /* เพิ่มตรงนี้ */
+    left: -500px; /* ลบค่าจากตำแหน่งเดิมไปทางซ้าย */
+    padding: 12px 35px;
+    background: #000000;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-login:hover {
+    background: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(74, 108, 247, 0.3);
+}
+
+
+.container {
+    max-width: 700px;
+    width: 90%;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.section-slide {
+    width: 100%;
+    position: relative;
+}
+
+/* Slick wrapper */
+.wrap-slick1 {
+    position: relative;
+}
+
+/* แต่ละสไลด์ */
+.item-slick1 {
+    height: 100vh;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+}
+
+/* ข้อความในสไลด์ */
+.flex-col-l-m {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ltext-101 {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.ltext-201 {
+    font-size: 70px;
+    font-weight: bold;
+}
+
+/* ปุ่ม */
+.size-101 {
+    padding: 12px 40px;
+    border-radius: 30px;
+}
+
+.bg1 {
+    background-color: #333;
+}
+
+.bg1:hover {
+    background-color: #555;
+}
+
+/* ทำให้ตัวอักษรลื่นไหล */
+.layer-slick1 {
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.slick-active .layer-slick1 {
+    opacity: 1;
+}
+
+/* Slick dots */
+.slick1 .slick-dots {
+    bottom: 20px;
+}
+
+.slick1 .slick-dots li button:before {
+    font-size: 14px;
+    color: white;
+}
+
+.icon-button {
+    font-size: 2em;
+    color: white;
+    cursor: pointer;
+    position: absolute; /* กำหนดตำแหน่งสัมบูรณ์ */
+    right: 2.5%; /* ชิดขวาของ .main-header */
+    transform: translateY(-50%); /* ปรับตำแหน่งให้กึ่งกลางสมบูรณ์ */
+    /* ลบ margin-right: 20px; ออกไป */
+}
+h2, h3 {
+    color: #000000; 
+    text-align: center;
+    margin-bottom: 20px;
+}
+.recommendation-header {
+    text-align: left;
+    margin-top: 40px;
+    border-bottom: 2px solid #000000; 
+    padding-bottom: 5px;
+}
+
+/* --- 2. CSS: Form & Step Styling และ Tag Button *** รวมการจัดสไตล์แถบเลือกสี *** --- */
+.step { display: none; padding: 20px 0; }
+.step.active { display: block; }
+.input-group {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000000; 
+}
+/* ไม่ใช้ .tag-btn สำหรับสไตล์แล้ว แต่ยังคงไว้หากมีส่วนอื่นใช้ */
+.tag-btn { 
+    background-color: #e0e0e0;
+    color: #333;
+    border: none;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.tag-btn.selected {
+    background: linear-gradient(to right, #000000, #000000); 
+    color: white;
+    font-weight: bold;
+}
+
+/* 🎯 โค้ดใหม่: ขยายขนาดแถบเลือกสีและจัดเรียง */
+.color-selector input[type="color"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
+    width: 60px;   
+    height: 60px;  
+    padding: 0;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.color-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Progress Bar และ Buttons */
+.progress-bar-container { background-color: #e9ecef; border-radius: 10px; height: 10px; margin-bottom: 10px; }
+.progress-bar { 
+    height: 100%; 
+    width: 0%; 
+    background: linear-gradient(to right, #000000, #000000); 
+    border-radius: 10px; 
+    transition: width 0.4s ease; 
+}
+.step-indicator { text-align: center; margin-bottom: 20px; font-size: 0.9em; color: #777; }
+.form-actions { text-align: center; margin-top: 30px; }
+.btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+.primary-btn { 
+    background: linear-gradient(to right, #000000, #000000); 
+    border: none;
+}
+.primary-btn:hover { opacity: 0.9; }
+.btn:disabled { background-color: #b0b0b0; cursor: not-allowed; }
+.placeholder-text {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 20px 0;
+    width: 100%;
+}
+
+/* --- 3. CSS: Selector Group Styling (เพศ, โอกาส, ความเป็นทางการ, สไตล์) --- */
+.selector-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    border: none !important; 
+    padding: 0 !important;
+}
+/* สไตล์นี้ใช้กับ Radio Button ทั้งหมด (รวมถึงสไตล์ใหม่) */
+.selector-group input[type="radio"] { 
+    display: none; 
+}
+.selector-group label {
+    display: block;
+    padding: 10px 15px;
+    margin: 5px 10px 5px 0; 
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+    font-weight: normal; 
+    color: #333; 
+    font-size: 0.9em;
+}
+.selector-group input[type="radio"]:checked + label {
+    background-color: #ffe0e6; 
+    border-color: #000000;
+    box-shadow: 0 0 5px rgba(255, 65, 108, 0.4);
+    font-weight: bold;
+    color: #000000;
+}
+
+/* --- 4. CSS: Body Shape Styling (มีรูปภาพ) *** รวมการย่อรูป *** --- */
+#bodyShapeGroup {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: none !important; 
+    padding: 0 !important;
+}
+#bodyShapeGroup input[type="radio"] { display: none; }
+#bodyShapeGroup label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    justify-content: flex-end; 
+    text-align: center;
+    
+    width: 120px; 
+    height: 140px;
+    padding: 5px;
+    margin: 8px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    
+    background-size: 60px; 
+    background-repeat: no-repeat;
+    background-position: center 10px;
+    padding-top: 80px; 
+    padding-bottom: 5px; 
+    
+    color: #333;
+    font-weight: normal;
+}
+#bodyShapeGroup input[type="radio"]:checked + label {
+    border-color: #000000;
+    background-color: #fff0f0;
+    font-weight: bold;
+}
+
+/* --- 5. CSS: Result Page Styling --- */
+.summary-text { text-align: center; font-size: 1.1em; margin-bottom: 30px; padding: 10px; background-color: #ffe0e6; }
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+.outfit-card { background-color: white; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); }
+.outfit-content { padding: 20px; }
+.outfit-content h4 { color: #000000; margin-top: 0; margin-bottom: 10px; }
+.reason-text { font-style: italic; color: #555; margin-bottom: 15px; font-size: 0.95em; border-left: 3px solid #000000; padding-left: 10px; }
+.outfit-card {
+    /* นี่คือ div ที่ล้อมรอบรูปภาพ */
+    /* ... โค้ดเดิมของ outfit-card ... */
+    
+    max-width: 500px;
+}
+
+.outfit-image {
+    /* สำหรับภาพด้านใน */
+    width: 500px;
+    height: auto; 
+    
+    /* **สำคัญ:** ใช้ 'contain' เพื่อให้ภาพไม่บิดเบือนและแสดงครบทั้งภาพ */
+    object-fit: contain; 
+}
+.outfit-image-placeholder { display: none; }
+/* CSS สำหรับจัดการลิงก์ */
+.fashion-card-link {
+  text-decoration: none; /* ลบขีดเส้นใต้ของลิงก์ออก */
+  color: inherit; /* ให้สีข้อความสืบทอดจากองค์ประกอบแม่ */
+  display: block; /* ทำให้ลิงก์กินพื้นที่บล็อกเต็มตามขนาดของ .fashion-card */
+  max-width: 800px; 
+  margin: 20px;
+}
+
+/* นำ CSS เดิมของ .fashion-card มาใช้ (ลบ margin และ max-width ที่ซ้ำซ้อนออก) */
+.fashion-card {
+  display: flex;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* เพิ่ม transition สำหรับลูกเล่น */
+}
+
+/* ลูกเล่นเมื่อเมาส์ชี้ (Hover Effect) */
+.fashion-card:hover {
+  transform: translateY(-5px); /* เลื่อนการ์ดขึ้นเล็กน้อย */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* ทำให้เงาเข้มขึ้น */
+  cursor: pointer; /* เปลี่ยนเคอร์เซอร์เป็นรูปมือเพื่อบอกว่าคลิกได้ */
+}
+
+/* CSS ส่วนอื่น ๆ ที่เหลือจากเดิม */
+.text-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  flex-basis: 40%;
+}
+
+.main-title {
+  font-size: 3em; 
+  font-weight: 800; 
+  color: #000000;
+  margin: 0 0 5px 0; 
+}
+
+.subtitle {
+  font-size: 1.2em;
+  font-weight: 400;
+  color: #333;
+  margin: 0;
+}
+
+.image-container {
+  flex-basis: 60%; 
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* 1. ซ่อน Radio Button ดั้งเดิม */
+.fashion-card-label input[type="radio"] {
+  display: none; /* ซ่อนวงกลม Radio Button */
+}
+
+/* 2. จัดรูปแบบ Label ให้อยู่ในแนวเดียวกันและเป็นบล็อก */
+.fashion-card-label {
+  display: block; /* ทำให้ Label กินพื้นที่เต็ม */
+  cursor: pointer;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+/* 3. จัดรูปแบบ .fashion-card ให้เป็น Radio Style */
+.fashion-card.radio-style {
+  /* นำ CSS พื้นฐานเดิมมาใช้ */
+  display: flex;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  border: 4px solid transparent; /* เตรียมขอบสำหรับสถานะ 'ถูกเลือก' */
+  transition: all 0.2s ease;
+}
+
+/* 4. ลูกเล่นเมื่อเมาส์ชี้ (Hover Effect) */
+.fashion-card.radio-style:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  transform: scale(1.01); /* ขยายเล็กน้อยเมื่อชี้ */
+}
+
+/* 5. ลูกเล่นเมื่อถูกเลือก (Checked State) **สำคัญ** */
+/* เมื่อ input ถูกเลือก ให้จัดรูปแบบองค์ประกอบ .fashion-card ที่อยู่ติดกัน */
+.fashion-card-label input[type="radio"]:checked + .fashion-card.radio-style {
+  border-color: #000000; /* เปลี่ยนสีขอบเป็นสีฟ้า หรือสีที่คุณชอบ */
+  box-shadow: 0 4px 15px #5d5d5d; /* เพิ่มเงาสีเพื่อให้เด่น */
+}
+
+/* 6. ใช้ CSS พื้นฐานอื่น ๆ (นำมาจากคำตอบก่อนหน้า) */
+/* .text-content, .main-title, .subtitle, .image-container, .image-container img */
+/* ... (นำมาใส่ที่นี่) ... */
+
+#genderSelectionForm {
+  display: flex; /* ใช้ Flexbox เพื่อจัดเรียงลูกๆ (label) ให้อยู่ในแนวนอน */
+  gap: 20px; /* เว้นช่องว่างระหว่างการ์ดทั้งสอง */
+  flex-wrap: wrap; /* ให้ขึ้นบรรทัดใหม่ได้เมื่อหน้าจอเล็ก */
+}
+
+/* คุณอาจต้องจำกัดความกว้างของแต่ละ Label เพื่อให้จัดวางได้ง่ายขึ้น */
+.fashion-card-label {
+  flex: 1 1 45%; /* ให้แต่ละการ์ดขยายและหดตัวได้ และมีความกว้างเริ่มต้นประมาณ 45% */
+  /* ... (CSS ส่วนอื่นๆ จากคำตอบก่อนหน้า) ... */
+}
+
+/* ================================
+   FRONT PAGE CSS (Navbar + Hero)
+================================== */
+
+* {
+    margin: 0;
+    /*box-sizing: border-box;*/
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #e3e6eb;
+}
+
+/* --- Navbar --- */
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 80px;
+}
+
+.logo {
+    font-size: 50px;
+    font-weight: 700;
+    /* ✅ แก้ไข: ใช้ margin-right แทน left: -50px */
+    margin-right: 50px; /* ผลักองค์ประกอบที่ตามมาไปทางขวา */
+    padding-left: -500px; /* ถ้าต้องการให้มีระยะห่างจากขอบซ้าย */
+}
+.logo span {
+    font-weight: 300;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+.menu li {
+    font-size: 16px;
+    cursor: pointer;
+}
+.menu li.active {
+    color: #6D72FF;
+}
+
+.icons i {
+    font-size: 22px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+/* --- Hero (ของหน้าแรก) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 80px;
+    height: 90vh;
+}
+
+.hero-text {
+    max-width: 450px;
+    z-index: 10;        
+}
+
+.collection {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.title {
+    font-size: 70px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.btn-shop {
+    padding: 15px 35px;
+    background: #7386FF;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-shop:hover {
+    opacity: 0.85;
+}
+
+.hero-img {
+    background: none !important;
+    z-index: 1; 
+}
+
+/* รูปโมเดลหน้าแรก */
+.hero-img img {
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+}
+
+.hero {
+    height: 750px;
+}
+
+/* --- Global Reset & Variables (ถ้าจำเป็น) --- */
+:root {
+    --color-icon: #888888; /* สีไอคอนและข้อความหลัก (เทาอ่อน) */
+    --color-title: #333333; /* สีของหัวข้อ (Address, Lets Talk) */
+    --color-text: #6c757d; /* สีของข้อความรายละเอียด (ที่อยู่) */
+    --color-link: #6a5acd; /* สีของลิงก์/อีเมล (สีม่วง/น้ำเงิน) */
+    --font-size-icon: 18px; 
+    --font-size-title: 16px; 
+    --font-size-detail: 15px; 
+    --spacing-block: 42px; /* p-b-42 */
+    --width-icon-col: 40px; /* size-211 (ความกว้างสำหรับคอลัมน์ไอคอน) */
+}
+
+/* --- Container หลักของแต่ละ Block (flex-w w-full p-b-42) --- */
+.flex-w {
+    display: flex;
+    flex-wrap: wrap; /* flex-w */
+}
+
+.w-full {
+    width: 100%; /* w-full */
+}
+
+.p-b-42 {
+    padding-bottom: var(--spacing-block); /* ระยะห่างระหว่างบล็อก */
+}
+
+/* --- คอลัมน์ไอคอน (fs-18 cl5 txt-center size-211) --- */
+.size-211 {
+    width: var(--width-icon-col); /* ความกว้างคงที่ของคอลัมน์ไอคอน */
+    min-width: var(--width-icon-col);
+    padding-top: 2px; /* เพื่อให้ไอคอนชิดขอบบน */
+}
+
+.size-211 .fas {
+    font-size: var(--font-size-icon); /* fs-18 */
+    color: var(--color-icon); /* cl5 */
+    text-align: center; /* txt-center (ถ้า span เป็น block) */
+    /* เนื่องจาก span เป็น inline, การจัดให้อยู่กึ่งกลางจะจัดการโดย width: 40px */
+    display: inline-block;
+}
+
+/* --- คอลัมน์เนื้อหา (size-212 p-t-2) --- */
+.size-212 {
+    flex-grow: 1; /* ขยายเพื่อเติมเต็มพื้นที่ที่เหลือ */
+    padding-top: 2px; /* p-t-2 */
+}
+
+/* --- หัวข้อ (mtext-110 cl2) --- */
+.mtext-110 {
+    font-size: var(--font-size-title); /* ขนาดหัวข้อ */
+    color: var(--color-title); /* cl2 */
+    font-weight: 500; /* น้ำหนักตัวอักษรของหัวข้อ */
+    display: block; /* ทำให้เป็นบล็อกเพื่อจัดการระยะห่างได้ */
+}
+
+/* --- ข้อความรายละเอียด (stext-115 cl6 size-213 p-t-18) --- */
+.stext-115 {
+    font-size: var(--font-size-detail); /* ขนาดข้อความรายละเอียด */
+    line-height: 1.6;
+    margin-top: 18px; /* p-t-18 - ระยะห่างระหว่างหัวข้อกับรายละเอียด */
+}
+
+/* สีสำหรับข้อความรายละเอียดปกติ (ที่อยู่) */
+.cl6 {
+    color: var(--color-text); /* สีเทาสำหรับที่อยู่ */
+}
+
+/* สีสำหรับลิงก์/อีเมล (โทรศัพท์/อีเมล) */
+.cl1 {
+    color: var(--color-link); /* สีม่วง/น้ำเงิน */
+    text-decoration: none; /* ลบขีดเส้นใต้ของลิงก์ */
+}
+
+/* --- โครงสร้างหลัก (Container) --- */
+.container {
+    max-width: 900px; /* กำหนดความกว้างสูงสุดเพื่อให้ข้อความไม่ยืดเกินไป */
+    margin: 40px auto; /* จัดให้อยู่ตรงกลางหน้าจอ และมีระยะห่างด้านบน/ล่าง */
+    padding: 30px;
+    background-color: #ffffff; /* พื้นหลังสีขาว */
+    border-radius: 8px; /* ขอบโค้งเล็กน้อย */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* เพิ่มเงาเล็กน้อยเพื่อความโดดเด่น */
+}
+
+/* --- หัวข้อ (<h3>) --- */
+.container h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.8em;
+    color: #343a40; /* สีดำเข้ม */
+    border-bottom: 3px solid #f0f0f0; /* ขีดเส้นใต้เบา ๆ */
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* --- เนื้อหา (Paragraphs - <p>) --- */
+.container p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.05em;
+    line-height: 1.8; /* ระยะห่างระหว่างบรรทัดที่เหมาะสม */
+    color: #495057; /* สีเทาเข้ม อ่านง่าย */
+    margin-bottom: 20px; /* ระยะห่างระหว่างย่อหน้า */
+    text-align: justify; /* จัดชิดขอบซ้ายขวาเพื่อให้ดูเป็นระเบียบ */
+}
+
+/* --- การเน้นข้อความภายในย่อหน้า --- */
+.container p strong,
+.container p b {
+    color: #000000; /* ทำให้คำสำคัญเป็นสีดำสนิท */
+    font-weight: 700;
+}
+
+/* การเน้นชื่อโปรเจกต์ */
+.container p span.project-name {
+    font-style: italic;
+    font-weight: bold;
+    color: #363636; /* ใช้สีหลักของคุณ (ตามโค้ดที่คุณเคยให้) */
+}
