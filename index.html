@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What U Wear ? — Personal Outfit Curator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/frontend.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">What U <span>Wear ?</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="front-end/pro.html">Outfit Quiz</a>
+        <a href="front-end/pro-about.html">About</a>
+        <a href="front-end/pro-contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="form-login.html" class="btn btn-secondary btn-sm" data-auth-link data-login-href="form-login.html" data-dashboard-href="dashboard/dashboard.html">
+          <i class="fas fa-right-to-bracket"></i> <span class="btn-label-desktop">Sign In</span>
+        </a>
+        <a href="front-end/pro.html" class="btn btn-primary btn-sm">Start Quiz</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge badge-accent hero-eyebrow">
+          <i class="fas fa-sparkles"></i> Smart Style Matcher
+        </span>
+        <h1>Find outfits that match your <em>style</em> &amp; moment.</h1>
+        <p class="hero-lead">
+          ลดเวลาเลือกเสื้อผ้าในทุกเช้าด้วยระบบแนะนำชุดที่วิเคราะห์จากเพศ รูปร่าง สไตล์ที่ชอบ และโอกาสที่คุณจะไป พร้อมตู้เสื้อผ้าส่วนตัวสำหรับเก็บลุคโปรด
+        </p>
+        <div class="hero-cta">
+          <a href="front-end/pro.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-wand-magic-sparkles"></i> Start Outfit Quiz
+          </a>
+          <a href="form-login.html?mode=signup" class="btn btn-secondary btn-lg">
+            Create Free Account
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>32</strong>
+            <span>Curated Look Combinations</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4</strong>
+            <span>Distinct Style Aesthetics</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3 Steps</strong>
+            <span>Fast Matching Flow</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-mosaic">
+        <a href="front-end/result.html?gender=w&style=Minimal&occasion=Work" class="mosaic-card">
+          <img src="front-end/costume/w_Minimal_Work.png" alt="Minimal work outfit for women" />
+          <div class="mosaic-caption">
+            <span>Minimal • Work</span>
+            <i class="fas fa-arrow-right" style="color:var(--accent)"></i>
+          </div>
+        </a>
+        <a href="front-end/result.html?gender=m&style=Classic&occasion=TravelVacation" class="mosaic-card offset">
+          <img src="front-end/costume/m_Classic_TravelVacation.png" alt="Classic travel outfit for men" />
+          <div class="mosaic-caption">
+            <span>Classic • Travel</span>
+            <i class="fas fa-arrow-right" style="color:var(--accent)"></i>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="page-wrap">
+      <div class="section-head">
+        <span class="badge">Why What U Wear ?</span>
+        <h2>Designed to end decision fatigue</h2>
+        <p>แต่งตัวให้มั่นใจได้ทุกวันด้วยคำแนะนำที่ใช้งานจริงและเก็บคอลเลกชันโปรดไว้ในที่เดียว</p>
+      </div>
+      <div class="features-grid">
+        <article class="card feature-card">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h3>Save Morning Time</h3>
+          <p>ตอบคำถามสั้นๆ 3 ขั้นตอนแล้วได้ลุคที่เหมาะกับโอกาสทันที ไม่ต้องเปิดตู้ยืนลังเลนาน</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-icon"><i class="fas fa-person"></i></div>
+          <h3>Body Shape Guidance</h3>
+          <p>แนะนำจุดเน้นและสัดส่วนการแต่งตัวที่เสริมความมั่นใจตามรูปร่างเฉพาะบุคคลทั้งชายและหญิง</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-icon"><i class="fas fa-shirt"></i></div>
+          <h3>Personal Wardrobe</h3>
+          <p>อัปโหลดและจัดระเบียบรูปชุดโปรด พร้อมติดแท็กสไตล์/โอกาส ค้นหาและจัดการได้สะดวก</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-wrap">
+      <div class="section-head">
+        <span class="badge badge-accent">Signature Styles</span>
+        <h2>Explore 4 curated aesthetics</h2>
+      </div>
+      <div class="styles-preview">
+        <a class="style-tile" href="front-end/result.html?gender=w&style=Minimal&occasion=Work">
+          <img src="front-end/costume/w_Minimal_Work.png" alt="Minimal style" loading="lazy" />
+          <div class="style-tile-overlay"><strong>Minimal</strong><span>Clean &amp; timeless</span></div>
+        </a>
+        <a class="style-tile" href="front-end/result.html?gender=w&style=Vintage&occasion=TravelVacation">
+          <img src="front-end/costume/w_Vintage_TravelVacation.png" alt="Vintage style" loading="lazy" />
+          <div class="style-tile-overlay"><strong>Vintage</strong><span>Warm retro charm</span></div>
+        </a>
+        <a class="style-tile" href="front-end/result.html?gender=m&style=Street&occasion=SocialParty">
+          <img src="front-end/costume/m_Street_SocialParty.png" alt="Street style" loading="lazy" />
+          <div class="style-tile-overlay"><strong>Street</strong><span>Bold urban edge</span></div>
+        </a>
+        <a class="style-tile" href="front-end/result.html?gender=m&style=Classic&occasion=Work">
+          <img src="front-end/costume/m_Classic_Work.png" alt="Classic style" loading="lazy" />
+          <div class="style-tile-overlay"><strong>Classic</strong><span>Sharp &amp; effortless</span></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 What U Wear ? — Personal Outfit Curator</span>
+      <div class="footer-links">
+        <a href="front-end/pro.html">Outfit Quiz</a>
+        <a href="front-end/pro-about.html">About</a>
+        <a href="front-end/pro-contact.html">Contact</a>
+        <a href="form-login.html">Sign In</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>

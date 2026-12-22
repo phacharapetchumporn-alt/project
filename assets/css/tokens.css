@@ -1,0 +1,120 @@
+/* What U Wear ? — Design System Tokens */
+:root {
+  /* Color Palette: Warm Editorial Fashion */
+  --bg-canvas: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2ede6;
+  --bg-obsidian: #141413;
+  --bg-obsidian-soft: #1f1e1c;
+
+  --text-primary: #171614;
+  --text-secondary: #5c564f;
+  --text-muted: #8a8278;
+  --text-inverse: #faf8f5;
+
+  --accent: #c25e3e;
+  --accent-hover: #a84d30;
+  --accent-soft: #f7eae4;
+  --accent-ring: rgba(194, 94, 62, 0.22);
+
+  --success: #2f6f5e;
+  --success-soft: #e6f2ee;
+  --danger: #b83b3b;
+  --danger-soft: #f9e9e9;
+  --warning: #a66a1d;
+  --warning-soft: #fbf2e4;
+
+  --border: #e6dfd5;
+  --border-strong: #d4cabd;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Spacing & Sizing */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  --container-max: 1180px;
+  --header-h: 74px;
+  --sidebar-w: 264px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-sm: 0 4px 14px rgba(20, 20, 19, 0.06);
+  --shadow-md: 0 12px 32px rgba(20, 20, 19, 0.09);
+  --shadow-lg: 0 24px 56px rgba(20, 20, 19, 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.22s var(--ease);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

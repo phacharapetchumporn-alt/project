@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outfit Quiz — What U Wear ?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/frontend.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">What U <span>Wear ?</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="pro.html" class="active">Outfit Quiz</a>
+        <a href="pro-about.html">About</a>
+        <a href="pro-contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../form-login.html" class="btn btn-secondary btn-sm" data-auth-link data-login-href="../form-login.html" data-dashboard-href="../dashboard/dashboard.html">
+          <i class="fas fa-right-to-bracket"></i> <span class="btn-label-desktop">Sign In</span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="quiz-shell">
+      <div class="quiz-header">
+        <span class="badge badge-accent"><i class="fas fa-wand-magic-sparkles"></i> Outfit Matcher</span>
+        <h1>Find your right outfit</h1>
+        <p>ตอบคำถาม 3 ขั้นตอนสั้นๆ เพื่อจับคู่ชุดที่เหมาะกับคุณที่สุด</p>
+      </div>
+
+      <div class="stepper" aria-label="Progress">
+        <span class="step-pill current">1. Gender</span>
+        <span class="step-pill">2. Body Shape</span>
+        <span class="step-pill">3. Style &amp; Occasion</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <form id="quizForm" novalidate>
+        <!-- Step 1: Gender -->
+        <div class="quiz-step active" id="step1">
+          <h2 class="step-title">Step 1: Choose collection</h2>
+          <p class="step-desc">เลือกหมวดหมู่เสื้อผ้าที่ต้องการให้ระบบแนะนำ</p>
+
+          <div class="gender-grid" id="genderGroup">
+            <label for="genderW" class="choice-card">
+              <input type="radio" id="genderW" name="gender" value="w" />
+              <div class="choice-card-inner">
+                <div class="choice-card-media">
+                  <img src="image/banner-03.jpg" alt="Women's collection" />
+                </div>
+                <div class="choice-card-body">
+                  <div>
+                    <strong>Women</strong>
+                    <small>คอลเลกชันผู้หญิง • 16 ลุค</small>
+                  </div>
+                  <span class="check-dot"><i class="fas fa-check"></i></span>
+                </div>
+              </div>
+            </label>
+
+            <label for="genderM" class="choice-card">
+              <input type="radio" id="genderM" name="gender" value="m" />
+              <div class="choice-card-inner">
+                <div class="choice-card-media">
+                  <img src="image/banner-04.jpg" alt="Men's collection" />
+                </div>
+                <div class="choice-card-body">
+                  <div>
+                    <strong>Men</strong>
+                    <small>คอลเลกชันผู้ชาย • 16 ลุค</small>
+                  </div>
+                  <span class="check-dot"><i class="fas fa-check"></i></span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 2: Body Shape -->
+        <div class="quiz-step" id="step2">
+          <h2 class="step-title">Step 2: Your body shape</h2>
+          <p class="step-desc">เลือกรูปร่างที่ใกล้เคียงเพื่อรับคำแนะนำการแต่งตัวที่ช่วยเสริมสัดส่วน</p>
+          <div class="shape-grid" id="bodyShapeGroup"></div>
+        </div>
+
+        <!-- Step 3: Style, Occasion & Formality -->
+        <div class="quiz-step" id="step3">
+          <h2 class="step-title">Step 3: Style &amp; occasion</h2>
+          <p class="step-desc">เลือกสไตล์ที่คุณชอบและโอกาสที่จะสวมใส่ชุดนี้</p>
+
+          <div class="selector-block">
+            <span class="selector-block-label">Style of interest (เลือก 1 สไตล์)</span>
+            <div class="pill-grid">
+              <label class="pill-option" for="styleMinimal">
+                <input type="radio" id="styleMinimal" name="style" value="Minimal" />
+                <div class="pill-option-box">
+                  <i class="fas fa-circle-dot"></i>
+                  <strong>Minimal</strong>
+                  <span>เรียบง่าย ดูดี</span>
+                </div>
+              </label>
+              <label class="pill-option" for="styleVintage">
+                <input type="radio" id="styleVintage" name="style" value="Vintage" />
+                <div class="pill-option-box">
+                  <i class="fas fa-record-vinyl"></i>
+                  <strong>Vintage</strong>
+                  <span>กลิ่นอายเรโทร</span>
+                </div>
+              </label>
+              <label class="pill-option" for="styleStreet">
+                <input type="radio" id="styleStreet" name="style" value="Street" />
+                <div class="pill-option-box">
+                  <i class="fas fa-bolt"></i>
+                  <strong>Street</strong>
+                  <span>เท่ คล่องตัว</span>
+                </div>
+              </label>
+              <label class="pill-option" for="styleClassic">
+                <input type="radio" id="styleClassic" name="style" value="Classic" />
+                <div class="pill-option-box">
+                  <i class="fas fa-crown"></i>
+                  <strong>Classic</strong>
+                  <span>คลาสสิกเหนือกาลเวลา</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="selector-block">
+            <span class="selector-block-label">Occasion / Place (เลือก 1 โอกาส)</span>
+            <div class="pill-grid">
+              <label class="pill-option" for="occasionWork">
+                <input type="radio" id="occasionWork" name="occasion" value="Work" />
+                <div class="pill-option-box">
+                  <i class="fas fa-briefcase"></i>
+                  <strong>Work</strong>
+                  <span>ไปทำงาน / ประชุม</span>
+                </div>
+              </label>
+              <label class="pill-option" for="occasionTravel">
+                <input type="radio" id="occasionTravel" name="occasion" value="TravelVacation" />
+                <div class="pill-option-box">
+                  <i class="fas fa-plane-departure"></i>
+                  <strong>Travel</strong>
+                  <span>ท่องเที่ยว / พักผ่อน</span>
+                </div>
+              </label>
+              <label class="pill-option" for="occasionParty">
+                <input type="radio" id="occasionParty" name="occasion" value="SocialParty" />
+                <div class="pill-option-box">
+                  <i class="fas fa-champagne-glasses"></i>
+                  <strong>Party</strong>
+                  <span>สังสรรค์ / ออกงาน</span>
+                </div>
+              </label>
+              <label class="pill-option" for="occasionWorkout">
+                <input type="radio" id="occasionWorkout" name="occasion" value="WorkoutStayinghome" />
+                <div class="pill-option-box">
+                  <i class="fas fa-house"></i>
+                  <strong>Home / Fit</strong>
+                  <span>อยู่บ้าน / ออกกำลังกาย</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="selector-block" style="margin-bottom:0;">
+            <span class="selector-block-label">Formality level (ระดับความเป็นทางการ)</span>
+            <div class="pill-grid" style="grid-template-columns:repeat(3,1fr);">
+              <label class="pill-option" for="formCasual">
+                <input type="radio" id="formCasual" name="formality" value="Casual" checked />
+                <div class="pill-option-box">
+                  <strong>Casual</strong>
+                  <span>สบายๆ</span>
+                </div>
+              </label>
+              <label class="pill-option" for="formSemi">
+                <input type="radio" id="formSemi" name="formality" value="SemiFormal" />
+                <div class="pill-option-box">
+                  <strong>Smart Casual</strong>
+                  <span>กึ่งทางการ</span>
+                </div>
+              </label>
+              <label class="pill-option" for="formHigh">
+                <input type="radio" id="formHigh" name="formality" value="HighFormal" />
+                <div class="pill-option-box">
+                  <strong>Formal</strong>
+                  <span>เป็นทางการ</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-danger quiz-error" id="quizError" role="alert">
+          <i class="fas fa-circle-exclamation"></i>
+          <span id="quizErrorText"></span>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" id="prevBtn" class="btn btn-secondary" style="display:none;">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <span style="flex:1;"></span>
+          <button type="button" id="nextBtn" class="btn btn-primary btn-lg">
+            Next Step <i class="fas fa-arrow-right"></i>
+          </button>
+          <button type="submit" id="submitBtn" class="btn btn-accent btn-lg" style="display:none;">
+            <i class="fas fa-wand-magic-sparkles"></i> Find My Outfit
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 What U Wear ? — Personal Outfit Curator</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="pro-about.html">About</a>
+        <a href="pro-contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+</body>
+</html>

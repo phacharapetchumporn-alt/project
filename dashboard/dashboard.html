@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — What U Wear ? Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body data-page="profile">
+  <div class="dash-layout">
+    <div class="dash-backdrop" id="dashBackdrop"></div>
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar-head">
+        <a class="dash-brand" href="../index.html">What U <span>Wear ?</span></a>
+        <button class="dash-sidebar-close" id="dashClose" type="button" aria-label="Close sidebar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="dash-nav" aria-label="Dashboard">
+        <span class="dash-nav-label">Account</span>
+        <a class="dash-nav-link active" href="dashboard.html"><i class="fas fa-user"></i> Profile</a>
+        <span class="dash-nav-label">Wardrobe</span>
+        <a class="dash-nav-link" href="costume.html"><i class="fas fa-shirt"></i> My Wardrobe</a>
+        <a class="dash-nav-link" href="addcostume.html"><i class="fas fa-cloud-arrow-up"></i> Add Costume</a>
+        <span class="dash-nav-label">Support</span>
+        <a class="dash-nav-link" href="report.html"><i class="fas fa-flag"></i> Report</a>
+        <a class="dash-nav-link" href="../front-end/pro.html"><i class="fas fa-wand-magic-sparkles"></i> Outfit Quiz</a>
+      </nav>
+      <div class="dash-sidebar-foot">
+        <div class="dash-user-mini">
+          <div class="dash-avatar" id="sidebarAvatar">U</div>
+          <div class="dash-user-meta">
+            <strong id="sidebarUserName">Loading...</strong>
+            <span id="sidebarUserEmail">-</span>
+          </div>
+        </div>
+        <button type="button" class="dash-logout-btn" id="logoutBtn">
+          <i class="fas fa-right-from-bracket"></i> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button class="dash-burger" id="dashBurger" type="button" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 class="dash-page-title">Profile</h1>
+        </div>
+        <a href="../front-end/pro.html" class="btn btn-primary btn-sm">
+          <i class="fas fa-wand-magic-sparkles"></i> <span class="btn-label-desktop">New Quiz</span>
+        </a>
+      </header>
+
+      <main class="dash-body">
+        <section class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-icon"><i class="fas fa-user"></i></div>
+            <div>
+              <div class="kpi-label">Member Name</div>
+              <div class="kpi-value" id="kpiName">-</div>
+            </div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="kpi-label">Email</div>
+              <div class="kpi-value" id="kpiEmail">-</div>
+            </div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-icon"><i class="fas fa-shirt"></i></div>
+            <div>
+              <div class="kpi-label">Saved Outfits</div>
+              <div class="kpi-value" id="kpiOutfits">0 รายการ</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head">
+            <div>
+              <h2><i class="fas fa-location-dot"></i> Address Information</h2>
+              <p>บันทึกที่อยู่ของคุณเพื่อเก็บไว้ใช้งานในบัญชีนี้</p>
+            </div>
+          </div>
+          <form id="addressForm">
+            <div class="form-grid-2" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="homeNumber">บ้านเลขที่</label>
+                <input class="input" id="homeNumber" name="homeNumber" type="text" placeholder="เช่น 123/4" />
+              </div>
+              <div class="field">
+                <label for="village">หมู่บ้าน / อาคาร</label>
+                <input class="input" id="village" name="village" type="text" placeholder="ชื่อหมู่บ้านหรือคอนโด" />
+              </div>
+            </div>
+            <div class="form-grid-3" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="moo">หมู่</label>
+                <input class="input" id="moo" name="moo" type="text" placeholder="หมู่" />
+              </div>
+              <div class="field">
+                <label for="soi">ซอย</label>
+                <input class="input" id="soi" name="soi" type="text" placeholder="ซอย" />
+              </div>
+              <div class="field">
+                <label for="road">ถนน</label>
+                <input class="input" id="road" name="road" type="text" placeholder="ถนน" />
+              </div>
+            </div>
+            <div class="form-grid-3" style="margin-bottom:18px;">
+              <div class="field">
+                <label for="subDistrict">ตำบล / แขวง</label>
+                <input class="input" id="subDistrict" name="subDistrict" type="text" placeholder="ตำบล / แขวง" />
+              </div>
+              <div class="field">
+                <label for="district">อำเภอ / เขต</label>
+                <input class="input" id="district" name="district" type="text" placeholder="อำเภอ / เขต" />
+              </div>
+              <div class="field">
+                <label for="province">จังหวัด</label>
+                <input class="input" id="province" name="province" type="text" placeholder="จังหวัด" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-floppy-disk"></i> Save Address
+            </button>
+          </form>
+          <div class="saved-address-box" id="savedAddressBox"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head">
+            <div>
+              <h2><i class="fas fa-clock-rotate-left"></i> Recent Quiz History</h2>
+              <p>ประวัติการจับคู่สไตล์ล่าสุดของคุณ</p>
+            </div>
+            <a href="../front-end/pro.html" class="btn btn-secondary btn-sm">Start Quiz</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Style</th>
+                  <th>Collection &amp; Occasion</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="profileHistoryBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

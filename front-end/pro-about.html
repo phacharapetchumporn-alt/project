@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — What U Wear ?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/frontend.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">What U <span>Wear ?</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="pro.html">Outfit Quiz</a>
+        <a href="pro-about.html" class="active">About</a>
+        <a href="pro-contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../form-login.html" class="btn btn-secondary btn-sm" data-auth-link data-login-href="../form-login.html" data-dashboard-href="../dashboard/dashboard.html">
+          <i class="fas fa-right-to-bracket"></i> <span class="btn-label-desktop">Sign In</span>
+        </a>
+        <a href="pro.html" class="btn btn-primary btn-sm">Start Quiz</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="editorial-hero">
+      <span class="badge badge-accent">Background &amp; Significance</span>
+      <h1>Less time deciding, more confidence wearing.</h1>
+      <p>
+        ในยุคที่เวลาเป็นทรัพยากรที่มีค่า การเลือกชุดที่เหมาะกับทั้งสไตล์ รูปร่าง และโอกาสในแต่ละวันมักทำให้เกิด Decision Fatigue — What U Wear ? จึงถูกสร้างขึ้นเพื่อเป็นตัวช่วยจับคู่สไตล์ที่รวดเร็วและใช้งานได้จริง
+      </p>
+    </section>
+
+    <article class="card about-article">
+      <img src="image/slide-02.jpg" alt="What U Wear style editorial" />
+      <div>
+        <h2>Our Matching Philosophy</h2>
+        <p>
+          ระบบจะนำข้อมูลหลักที่คุณเลือก ได้แก่ <strong>เพศ (Gender)</strong>, <strong>รูปร่าง (Body Shape)</strong>, <strong>สไตล์ (Style)</strong> และ <strong>โอกาส (Occasion)</strong> มาประมวลผลเป็นลุคที่ลงตัวทันทีพร้อมคำแนะนำที่นำไปปรับใช้ได้จริง
+        </p>
+        <p>
+          นอกจากชุดแนะนำสำเร็จรูปทั้ง 32 แบบ คุณยังสามารถสร้างบัญชีเพื่ออัปโหลดและจัดระเบียบตู้เสื้อผ้าส่วนตัว (My Wardrobe) พร้อมติดแท็กสไตล์และโอกาสได้อีกด้วย
+        </p>
+        <a href="pro.html" class="btn btn-primary">
+          <i class="fas fa-wand-magic-sparkles"></i> Try the Outfit Quiz
+        </a>
+      </div>
+    </article>
+
+    <div class="features-grid">
+      <article class="card feature-card">
+        <div class="feature-icon"><i class="fas fa-hourglass-half"></i></div>
+        <h3>1. Time Saving</h3>
+        <p>ลดภาระและเวลาในการตัดสินใจเลือกเสื้อผ้าในทุกๆ เช้าหรือก่อนออกจากบ้าน</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon"><i class="fas fa-compass"></i></div>
+        <h3>2. Reliable Guidance</h3>
+        <p>ให้คำแนะนำด้านสไตล์และ Dress Code ที่เหมาะสมกับสถานการณ์สำคัญได้อย่างมั่นใจ</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+        <h3>3. Boosting Confidence</h3>
+        <p>ช่วยเสริมบุคลิกภาพด้วยการเลือกทรงเสื้อผ้าและคู่สีที่รับกับรูปร่างของคุณ</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 What U Wear ? — Personal Outfit Curator</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="pro.html">Outfit Quiz</a>
+        <a href="pro-contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/ui.js"></script>
+</body>
+</html>
